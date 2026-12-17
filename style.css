@@ -1,0 +1,841 @@
+
+/* ==========================================
+   YOGITA'S BIRTHDAY SURPRISE WEBSITE
+   PINK AESTHETIC DESIGN
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #e879a9;
+    --deep-pink: #c94f89;
+    --light-pink: #fff0f6;
+    --lavender: #eadcff;
+    --text: #79566f;
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(circle at top left, #ffd8e9, transparent 40%),
+        linear-gradient(135deg, #fff0f6, #f1e5ff, #ffe4ef);
+    background-attachment: fixed;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+#website {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+}
+
+.page.active {
+    display: flex;
+    animation: pageEnter 0.65s ease;
+}
+
+.card {
+    width: 100%;
+    max-width: 520px;
+    padding: 40px 28px;
+    background: rgba(255,255,255,0.94);
+    border: 1px solid rgba(255,255,255,0.95);
+    border-radius: 30px;
+    box-shadow: 0 18px 55px rgba(190,100,150,0.17);
+    text-align: center;
+    backdrop-filter: blur(12px);
+}
+
+.card.wide {
+    max-width: 900px;
+}
+
+.eyebrow {
+    color: #c77da4;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+h1 {
+    color: var(--deep-pink);
+    font-size: clamp(26px, 5vw, 38px);
+    line-height: 1.25;
+    margin-bottom: 17px;
+}
+
+h2 {
+    color: #b16a9d;
+    margin: 20px 0 12px;
+}
+
+h3 {
+    color: var(--deep-pink);
+}
+
+p {
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+button {
+    width: 100%;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 16px;
+    color: white;
+    background: linear-gradient(135deg, #ed83b2, #b68ce8);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    margin-top: 13px;
+    touch-action: manipulation;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(200,100,160,0.25);
+}
+
+button:disabled {
+    cursor: default;
+}
+
+button[hidden], [hidden] {
+    display: none !important;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 20px 0 8px;
+    border: 2px solid #f3b4d0;
+    border-radius: 14px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--deep-pink);
+}
+
+.message {
+    color: var(--deep-pink);
+    font-weight: bold;
+    min-height: 25px;
+}
+
+
+/* ==========================================
+   PAGE 1: PASSWORD
+========================================== */
+
+.emoji {
+    font-size: 70px;
+    margin-bottom: 15px;
+    animation: float 2s infinite alternate;
+}
+
+
+/* ==========================================
+   PAGE 2: BALLOONS
+========================================== */
+
+.balloons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.balloon {
+    width: 65px;
+    height: 85px;
+    flex: 0 0 65px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 48px;
+    animation: float 1.5s ease-in-out infinite alternate;
+}
+
+.balloon:hover:not(:disabled) {
+    background: transparent;
+    box-shadow: none;
+    transform: scale(1.18);
+}
+
+.balloon:nth-child(even) {
+    animation-delay: 0.5s;
+}
+
+.balloon.popped {
+    animation: pop 0.35s forwards;
+}
+
+#balloonCounter {
+    font-size: 17px;
+    color: #c76c9c;
+}
+
+#reasonDisplay {
+    background: #fff0f6;
+    border-radius: 18px;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: left;
+    min-height: 60px;
+    color: #b75b8d;
+    font-weight: bold;
+}
+
+.reason {
+    padding: 10px 4px;
+    border-bottom: 1px solid #f4c9dd;
+    animation: pageEnter 0.5s ease;
+}
+
+.reason:last-child {
+    border-bottom: none;
+}
+
+
+/* ==========================================
+   PAGE 3: BIRTHDAY CAKE
+========================================== */
+
+.cake-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 45px auto 30px;
+}
+
+.candles {
+    display: flex;
+    gap: 35px;
+    height: 60px;
+    align-items: flex-end;
+    z-index: 2;
+}
+
+.candle {
+    width: 14px;
+    height: 48px;
+    background: repeating-linear-gradient(
+        45deg,
+        #f5a7c5,
+        #f5a7c5 5px,
+        white 5px,
+        white 9px
+    );
+    border-radius: 5px 5px 0 0;
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    width: 17px;
+    height: 24px;
+    top: -25px;
+    left: -1px;
+    border-radius: 50% 50% 40% 40%;
+    background: #ffb52e;
+    box-shadow: 0 0 18px #ffb52e;
+    opacity: 0;
+    transform: scale(0);
+}
+
+.cake-container.lit .flame {
+    opacity: 1;
+    transform: scale(1);
+    animation: flicker 0.45s infinite alternate;
+}
+
+.cake-top {
+    width: 170px;
+    height: 25px;
+    background: #ffc0d8;
+    border-radius: 50%;
+    margin-top: -3px;
+}
+
+.cake-middle {
+    width: 180px;
+    height: 40px;
+    background: #ed94bc;
+    border-radius: 8px 8px 15px 15px;
+    margin-top: -7px;
+}
+
+.cake-bottom {
+    width: 200px;
+    height: 43px;
+    background: #d875a5;
+    border-radius: 8px 8px 15px 15px;
+    margin-top: -2px;
+}
+
+.cake-plate {
+    width: 225px;
+    height: 13px;
+    background: #d8b5d8;
+    border-radius: 50%;
+    margin-top: 4px;
+}
+
+#birthdaySong {
+    background: #fff0f6;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+#birthdaySong p {
+    color: var(--deep-pink);
+    font-weight: bold;
+}
+
+#cakeSongStatus {
+    font-size: 13px;
+    font-weight: normal !important;
+}
+
+
+/* ==========================================
+   PAGE 4: PHOTO GALLERY
+========================================== */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 35px 0;
+}
+
+.photo-frame {
+    background: white;
+    padding: 10px 10px 18px;
+    border-radius: 9px;
+    box-shadow: 0 7px 20px rgba(100,60,90,0.13);
+    transition: transform 0.3s;
+    min-width: 0;
+}
+
+.photo-frame:nth-child(odd) {
+    transform: rotate(-3deg);
+}
+
+.photo-frame:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.photo-frame:hover {
+    transform: rotate(0deg) scale(1.04);
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #f8dce9;
+    border-radius: 5px;
+}
+
+.photo-frame p {
+    font-size: 12px;
+    color: #b56d96;
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   PAGE 5: LETTER
+========================================== */
+
+.envelope {
+    background: linear-gradient(135deg, #fff0f6, #fce1f0);
+    border: 1px solid #f5c4db;
+    border-radius: 24px;
+    padding: 35px 22px;
+    margin: 25px 0;
+    box-shadow: 0 10px 25px rgba(200,100,150,0.10);
+}
+
+.envelope-icon {
+    font-size: 85px;
+    animation: float 2s infinite alternate;
+}
+
+.letter-paper {
+    background: linear-gradient(145deg, #fffdf7, #fff2f6);
+    border: 1px solid #f1dfca;
+    padding: 32px 26px;
+    border-radius: 12px;
+    text-align: left;
+    line-height: 1.9;
+    box-shadow: 0 8px 24px rgba(100,70,50,0.08);
+    animation: letterOpen 0.9s ease;
+    position: relative;
+}
+
+.letter-paper h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.letter-paper h3 {
+    color: var(--deep-pink);
+    text-align: right;
+    margin-top: 20px;
+}
+
+.letter-decoration {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   PAGE 6: FRIENDSHIP VOUCHERS
+========================================== */
+
+.voucher-page {
+    overflow: hidden;
+}
+
+.voucher-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 35px 0 25px;
+}
+
+.voucher-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 245px;
+    padding: 22px 16px;
+    margin: 0;
+    overflow: hidden;
+    border: 2px dashed #eaa1c2;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fff8fb, #ffe5f0);
+    color: #b65b8b;
+    box-shadow: 0 8px 22px rgba(200,100,150,0.12);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.voucher-card::before,
+.voucher-card::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: white;
+    transform: translateY(-50%);
+}
+
+.voucher-card::before {
+    left: -13px;
+}
+
+.voucher-card::after {
+    right: -13px;
+}
+
+.voucher-card:hover {
+    background: linear-gradient(145deg, #ffe4ef, #f4e6ff);
+    transform: translateY(-5px);
+}
+
+.voucher-number {
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: #ca77a1;
+}
+
+.voucher-icon {
+    font-size: 43px;
+    margin: 15px 0 8px;
+}
+
+.voucher-title {
+    font-size: 17px;
+    font-weight: bold;
+    color: #bc568c;
+}
+
+.voucher-hint {
+    font-size: 11px;
+    margin-top: 9px;
+    color: #a77a9c;
+}
+
+.voucher-message {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 15px;
+    color: #965578;
+    animation: pageEnter 0.45s ease;
+}
+
+.redeem-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-top: auto;
+    padding-top: 17px;
+    color: #c56a99;
+}
+
+.voucher-card.revealed {
+    background: linear-gradient(145deg, #ffe2ee, #f0e2ff);
+    border-style: solid;
+}
+
+.voucher-footer {
+    color: #c56a99;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+
+/* ==========================================
+   PAGE 7: VIDEO
+========================================== */
+
+video {
+    display: block;
+    width: 100%;
+    max-height: 450px;
+    height: auto;
+    background: #222;
+    border-radius: 17px;
+    margin: 25px auto;
+    object-fit: contain;
+}
+
+
+/* ==========================================
+   PAGE 8: FINAL CELEBRATION
+========================================== */
+
+.final-card {
+    background: linear-gradient(145deg, #fff, #fff0f6);
+    border: 2px solid #f6c4dc;
+    padding-top: 55px;
+    padding-bottom: 55px;
+}
+
+.final-card h1 {
+    font-size: clamp(35px, 8vw, 58px);
+    margin: 25px 0;
+}
+
+.final-card h2 {
+    font-size: 28px;
+}
+
+.final-decoration {
+    font-size: 35px;
+}
+
+.birthday-wishes {
+    background: #ffe7f1;
+    border-radius: 18px;
+    padding: 20px 12px;
+    margin: 30px 0;
+}
+
+.birthday-wishes p {
+    color: #c65c91;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.final-hearts {
+    font-size: 40px;
+    margin: 25px 0;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes float {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes flicker {
+    from {
+        transform: scale(1) rotate(-5deg);
+    }
+    to {
+        transform: scale(1.12) rotate(5deg);
+    }
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 800px) {
+
+    .card.wide {
+        max-width: 650px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 18px 12px;
+        align-items: flex-start;
+    }
+
+    .page.active {
+        min-height: 100vh;
+    }
+
+    .card {
+        padding: 30px 18px;
+        border-radius: 23px;
+        margin: auto 0;
+    }
+
+    .card.wide {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: clamp(25px, 7vw, 32px);
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    button {
+        min-height: 48px;
+        font-size: 14px;
+    }
+
+    .balloons {
+        gap: 8px;
+    }
+
+    .balloon {
+        width: 55px;
+        flex-basis: 55px;
+        font-size: 42px;
+        min-height: 65px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .photo-frame {
+        padding: 7px 7px 12px;
+    }
+
+    .photo-frame p {
+        font-size: 11px;
+    }
+
+    .letter-paper {
+        padding: 22px 17px;
+        font-size: 14px;
+    }
+
+    .voucher-grid {
+        gap: 12px;
+        margin: 25px 0;
+    }
+
+    .voucher-card {
+        min-height: 225px;
+        padding: 17px 10px;
+    }
+
+    .voucher-icon {
+        font-size: 35px;
+    }
+
+    .voucher-title {
+        font-size: 14px;
+    }
+
+    .voucher-message {
+        font-size: 12px;
+    }
+
+    .voucher-number {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .redeem-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    video {
+        max-height: 350px;
+    }
+
+    .final-card {
+        padding: 40px 18px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .voucher-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .voucher-card {
+        min-height: 200px;
+    }
+
+    .balloons {
+        gap: 4px;
+    }
+
+    .balloon {
+        flex-basis: 48px;
+        width: 48px;
+        font-size: 38px;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #b16a9d;
+    outline-offset: 4px;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+}

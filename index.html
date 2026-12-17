@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffe0ec">
+
+    <title>Happy Birthday Yogita ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main id="website">
+
+    <!-- PAGE 1: PASSWORD -->
+    <section class="page active" id="page1">
+        <div class="card">
+            <div class="emoji">💗</div>
+            <p class="eyebrow">A SURPRISE MADE WITH LOVE</p>
+            <h1>Something Special Awaits You!</h1>
+            <p>Dear Yogita, someone has prepared a little surprise just for you.</p>
+
+            <h2>🔐 Enter Your Secret Password</h2>
+
+            <input type="password" id="passwordInput"
+                   placeholder="Enter your password">
+
+            <button id="unlockButton">Unlock My Surprise ✨</button>
+            <p id="passwordMessage" class="message"></p>
+        </div>
+    </section>
+
+
+    <!-- PAGE 2: FIVE BALLOONS -->
+    <section class="page" id="page2">
+        <div class="card wide">
+            <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+            <h1>Five Reasons You're Special 🎈</h1>
+            <p>Pop every balloon to discover five reasons why you are an amazing friend.</p>
+
+            <div class="balloons">
+                <button class="balloon" data-index="0" aria-label="Pop balloon 1">🎈</button>
+                <button class="balloon" data-index="1" aria-label="Pop balloon 2">🎈</button>
+                <button class="balloon" data-index="2" aria-label="Pop balloon 3">🎈</button>
+                <button class="balloon" data-index="3" aria-label="Pop balloon 4">🎈</button>
+                <button class="balloon" data-index="4" aria-label="Pop balloon 5">🎈</button>
+            </div>
+
+            <p id="balloonCounter">5 balloons remaining</p>
+
+            <div id="reasonDisplay" aria-live="polite">
+                Your special reasons will appear here ❤️
+            </div>
+
+            <button id="balloonNext" hidden>Continue to Your Cake 🎂</button>
+        </div>
+    </section>
+
+
+    <!-- PAGE 3: BIRTHDAY CAKE -->
+    <section class="page" id="page3">
+        <div class="card">
+            <p class="eyebrow">MAKE A WISH</p>
+            <h1>A Cake Just For You! 🎂</h1>
+            <p>Close your eyes, make a wish and get ready!</p>
+
+            <div class="cake-container" id="cake">
+                <div class="candles">
+                    <div class="candle"><span class="flame"></span></div>
+                    <div class="candle"><span class="flame"></span></div>
+                    <div class="candle"><span class="flame"></span></div>
+                </div>
+                <div class="cake-top"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-bottom"></div>
+                <div class="cake-plate"></div>
+            </div>
+
+            <button id="lightButton">🕯️ Light the Candles</button>
+            <button id="blowButton" hidden>💨 Blow the Candles</button>
+
+            <div id="birthdaySong" hidden>
+                <h2>🎶 Happy Birthday, Yogita! 🎶</h2>
+                <p>Happy Birthday to You!</p>
+                <p>Happy Birthday to You!</p>
+                <p>Happy Birthday, Dear Yogita! ❤️</p>
+                <p id="cakeSongStatus">Your birthday melody is playing...</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PAGE 4: FRIENDSHIP MEMORIES -->
+    <section class="page" id="page4">
+        <div class="card wide">
+            <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
+            <h1>Our Beautiful Memories 📸</h1>
+            <p>Every picture holds a memory worth keeping.</p>
+
+            <div class="photo-gallery">
+                <div class="photo-frame">
+                    <img src="assets/photo1.jpg" alt="Friendship memory 1">
+                    <p>Memory One ❤️</p>
+                </div>
+                <div class="photo-frame">
+                    <img src="assets/photo2.jpg" alt="Friendship memory 2">
+                    <p>Memory Two 🌸</p>
+                </div>
+                <div class="photo-frame">
+                    <img src="assets/photo3.jpg" alt="Friendship memory 3">
+                    <p>Memory Three ✨</p>
+                </div>
+                <div class="photo-frame">
+                    <img src="assets/photo4.jpg" alt="Friendship memory 4">
+                    <p>Memory Four 💗</p>
+                </div>
+                <div class="photo-frame">
+                    <img src="assets/photo5.jpg" alt="Friendship memory 5">
+                    <p>Memory Five 🥹</p>
+                </div>
+            </div>
+
+            <button class="next-page" data-next="page5">
+                Read Your Letter 💌
+            </button>
+        </div>
+    </section>
+
+
+    <!-- PAGE 5: NEW FRIENDSHIP LETTER -->
+    <section class="page" id="page5">
+        <div class="card letter-card">
+            <p class="eyebrow">SOMETHING FROM MY HEART</p>
+            <h1>A Letter For You 💌</h1>
+
+            <div class="envelope" id="envelope">
+                <div class="envelope-icon">💌</div>
+                <h2>A Little Message For Yogita</h2>
+                <p>There's something I've always wanted to tell you.</p>
+                <button id="openLetter">Open Your Letter 💗</button>
+            </div>
+
+            <div id="letterContent" hidden>
+                <div class="letter-paper">
+                    <div class="letter-decoration">🌷 💗 🌷</div>
+
+                    <h2>Dear Yogita, ❤️</h2>
+
+                    <p>
+                        Happy Birthday to one of the most
+                        wonderful people in my life!
+                    </p>
+
+                    <p>
+                        Some people enter our lives and make
+                        ordinary days a little more special.
+                        You are one of those people.
+                    </p>
+
+                    <p>
+                        Thank you for all the laughter, the
+                        conversations, the memories and the
+                        little moments that make our friendship
+                        so meaningful.
+                    </p>
+
+                    <p>
+                        I hope you always have reasons to smile,
+                        the courage to follow your dreams and
+                        people around you who appreciate you
+                        just as much as you deserve.
+                    </p>
+
+                    <p>
+                        No matter where life takes us, I hope
+                        we continue making wonderful memories
+                        and sharing countless laughs.
+                    </p>
+
+                    <p>
+                        Keep being the amazing person you are.
+                        You deserve all the happiness in the world!
+                    </p>
+
+                    <p>With lots of friendship and best wishes,</p>
+
+                    <h3>Your Best Friend, Rajesh ❤️</h3>
+                </div>
+            </div>
+
+            <button class="next-page" data-next="page6" id="letterNext" hidden>
+                Open Your Lifetime Vouchers 🎁
+            </button>
+        </div>
+    </section>
+
+
+    <!-- PAGE 6: FOUR FRIENDSHIP VOUCHERS -->
+    <section class="page" id="page6">
+        <div class="card wide voucher-page">
+
+            <p class="eyebrow">FOUR LITTLE PROMISES, ENDLESS FRIENDSHIP</p>
+            <h1>Your Lifetime Privileges 🎀</h1>
+
+            <p>
+                Four special vouchers, made just for you.
+                Tap each one to reveal its promise!
+            </p>
+
+            <div class="voucher-grid">
+
+                <!-- VOUCHER 1 -->
+                <button class="voucher-card" type="button"
+                        aria-expanded="false">
+                    <span class="voucher-number">VOUCHER 01</span>
+                    <span class="voucher-icon">🤝</span>
+                    <span class="voucher-title">Lifetime Support</span>
+                    <span class="voucher-hint">Tap to reveal your promise</span>
+                    <span class="voucher-message" hidden>
+                        I'll always try to support you, listen to you
+                        and encourage you whenever you need it.
+                    </span>
+                    <span class="redeem-label">REDEEM ANYTIME ♡</span>
+                </button>
+
+                <!-- VOUCHER 2 -->
+                <button class="voucher-card" type="button"
+                        aria-expanded="false">
+                    <span class="voucher-number">VOUCHER 02</span>
+                    <span class="voucher-icon">🍫</span>
+                    <span class="voucher-title">A Special Treat</span>
+                    <span class="voucher-hint">Tap to reveal your promise</span>
+                    <span class="voucher-message" hidden>
+                        One special treat from me whenever you
+                        want. Your choice!
+                    </span>
+                    <span class="redeem-label">REDEEM ANYTIME ♡</span>
+                </button>
+
+                <!-- VOUCHER 3 -->
+                <button class="voucher-card" type="button"
+                        aria-expanded="false">
+                    <span class="voucher-number">VOUCHER 03</span>
+                    <span class="voucher-icon">😂</span>
+                    <span class="voucher-title">Unlimited Fun</span>
+                    <span class="voucher-hint">Tap to reveal your promise</span>
+                    <span class="voucher-message" hidden>
+                        Unlimited jokes, silly conversations,
+                        laughter and unforgettable fun together!
+                    </span>
+                    <span class="redeem-label">REDEEM ANYTIME ♡</span>
+                </button>
+
+                <!-- VOUCHER 4 -->
+                <button class="voucher-card" type="button"
+                        aria-expanded="false">
+                    <span class="voucher-number">VOUCHER 04</span>
+                    <span class="voucher-icon">💗</span>
+                    <span class="voucher-title">Forever Friendship</span>
+                    <span class="voucher-hint">Tap to reveal your promise</span>
+                    <span class="voucher-message" hidden>
+                        A promise to value our friendship,
+                        respect you and keep making beautiful memories.
+                    </span>
+                    <span class="redeem-label">REDEEM ANYTIME ♡</span>
+                </button>
+
+            </div>
+
+            <p class="voucher-footer">
+                These vouchers never expire. 🌸
+            </p>
+
+            <button class="next-page" data-next="page7">
+                Watch Your Special Video 🎬
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- PAGE 7: BIRTHDAY VIDEO -->
+    <section class="page" id="page7">
+        <div class="card wide">
+            <p class="eyebrow">A VIDEO MADE WITH LOVE</p>
+            <h1>Your Special Video 🎬</h1>
+
+            <video id="personalVideo" controls preload="metadata">
+                <source src="assets/dimple-video.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+
+            <p id="videoStatus">Enjoy your special video! ❤️</p>
+
+            <button class="next-page" data-next="page8" id="videoNext" hidden>
+                See Your Final Surprise ❤️
+            </button>
+        </div>
+    </section>
+
+
+    <!-- PAGE 8: FINAL CELEBRATION -->
+    <section class="page" id="page8">
+        <div class="card final-card">
+            <div class="final-decoration">🌸 ✨ 🌸</div>
+
+            <p class="eyebrow">A DAY AS SPECIAL AS YOU</p>
+
+            <h1>Happy Birthday!</h1>
+
+            <h2>Dear Yogita ❤️</h2>
+
+            <div class="birthday-wishes">
+                <p>🎶 Happy Birthday to You!</p>
+                <p>🎶 Happy Birthday to You!</p>
+                <p>🎶 Happy Birthday, Dear Yogita! ❤️</p>
+            </div>
+
+            <div class="final-hearts">💗 💖 💗</div>
+
+            <h3>With friendship and best wishes,</h3>
+            <h2>Rajesh ❤️</h2>
+
+            <p>May all your dreams come true!</p>
+            <p>Keep smiling and stay amazing! 🌷</p>
+        </div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
