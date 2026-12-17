@@ -29,7 +29,7 @@ function showPage(pageId) {
 // PAGE 1: PASSWORD
 // ==========================================
 
-const correctPassword = "YOGITA2026";
+const correctPassword = "YOGITA1220";
 
 const passwordInput = document.getElementById("passwordInput");
 const passwordMessage = document.getElementById("passwordMessage");
